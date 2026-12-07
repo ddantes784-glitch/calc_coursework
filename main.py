@@ -57,3 +57,46 @@ def save_history(record):
     except OSError:
         print("Ошибка работы с файлом")
         return False
+
+
+history = load_history()
+
+while True:
+    print("=== КАЛЬКУЛЯТОР ===")
+    print("1) Выполнить вычисление")
+    print("2) История вычислений")
+    print("3) Выход")
+    choice = input("Выбери действие: ")
+    if choice == "1":
+        print("Вычисление")
+        while True:
+            try:
+                num1 = float(input("Первое число: "))
+                break
+            except ValueError:
+                print("Нужно ввести число")
+        while True:
+            try:
+                num2 = float(input("Второе число: "))
+                break
+            except ValueError:
+                print("Нужно ввести число")
+        operation = input("Выберите операцию (+, -, *, /, **, %): ")
+        success = False
+        result = calculate(num1, operation, num2)
+        if isinstance(result, str):
+            print(result)
+        else:
+            success = True
+            print(result)
+        if success:
+            record = f"{num1} {operation} {num2} = {result}"
+            if save_history(record):
+                history.append(record)
+    elif choice == "2":
+        show_history(history)
+    elif choice == "3":
+        print("Завершение программы")
+        break
+    else:
+        print("Неверный выбор")
