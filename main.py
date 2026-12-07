@@ -46,3 +46,14 @@ def calculate(a, operation, b):
             return "Нельзя делить на ноль"
     else:
         return "Вы ввели неизвестную операцию"
+
+
+def save_history(record):
+    """Сохраняет историю запросов"""
+    try:
+        with open("history.txt", "a", encoding="utf-8") as file:
+            file.write(record + "\n")
+            return True
+    except OSError:
+        print("Ошибка работы с файлом")
+        return False
