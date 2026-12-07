@@ -6,6 +6,8 @@ def load_history():
             history = file.readlines()
     except FileNotFoundError:
         pass
+    except OSError:
+        print('Ошибка чтения файла истории')
     return history
 
 
