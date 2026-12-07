@@ -19,3 +19,30 @@ def show_history(history):
             print(record)
 
 
+def calculate(a, operation, b):
+    """Выполняет математическую операцию"""
+    if operation == "+":
+        return a + b
+    elif operation == "-":
+        return a - b
+    elif operation == "*":
+        return a * b
+    elif operation == "/":
+        if b != 0:
+            return a / b
+        else:
+            return "На ноль делить нельзя"
+    elif operation == "**":
+        try:
+            return a**b
+        except ZeroDivisionError:
+            return "Значение не определено"
+        except OverflowError:
+            return "Слишком большое число"
+    elif operation == "%":
+        if b != 0:
+            return a % b
+        else:
+            return "Нельзя делить на ноль"
+    else:
+        return "Вы ввели неизвестную операцию"
