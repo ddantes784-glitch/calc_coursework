@@ -7,7 +7,7 @@ def load_history():
     except FileNotFoundError:
         pass
     except OSError:
-        print('Ошибка чтения файла истории')
+        print("Ошибка чтения файла истории")
     return history
 
 
@@ -21,31 +21,42 @@ def show_history(history):
             print(record)
 
 
-def calculate(a, operation, b):
+def calculate(numbers, operation):
     """Выполняет математическую операцию"""
     if operation == "+":
-        return a + b
+        return sum(numbers)
     elif operation == "-":
-        return a - b
+        result = numbers[0]
+        for i in range(1, len(numbers)):
+            result -= numbers[i]
+        return result
     elif operation == "*":
-        return a * b
+        result = 1
+        for number in numbers:
+            result *= number
+        return result
     elif operation == "/":
-        if b != 0:
-            return a / b
-        else:
-            return "На ноль делить нельзя"
+        result = numbers[0]
+        for i in range(1, len(numbers)):
+            if numbers[i] == 0:
+                return "На ноль делить нельзя"
+            result /= numbers[i]
+        return result
     elif operation == "**":
+        if len(numbers) != 2:
+            return "Для возведения в степень нужны два числа"
         try:
-            return a**b
+            return numbers[0]**numbers[1]
         except ZeroDivisionError:
             return "Значение не определено"
         except OverflowError:
             return "Слишком большое число"
     elif operation == "%":
-        if b != 0:
-            return a % b
-        else:
+        if len(numbers) != 2:
+            return "Для операции '%' необходимо ввести два числа"
+        if numbers[1] == 0:
             return "Нельзя делить на ноль"
+        return numbers[0] % numbers[1]
     else:
         return "Вы ввели неизвестную операцию"
 
@@ -71,28 +82,41 @@ while True:
     choice = input("Выбери действие: ")
     if choice == "1":
         print("Вычисление")
-        while True:
-            try:
-                num1 = float(input("Первое число: "))
-                break
-            except ValueError:
-                print("Нужно ввести число")
-        while True:
-            try:
-                num2 = float(input("Второе число: "))
-                break
-            except ValueError:
-                print("Нужно ввести число")
+
         operation = input("Выберите операцию (+, -, *, /, **, %): ")
+        if operation not in ("+", "-", "*", "/", "**", "%"):
+            print("Вы ввели неизвестную операцию")
+            continue
+        numbers = []
+        while True:
+            try:
+                count = int(input("Сколько чисел будем использовать? "))
+                if operation in ("**", "%") and count != 2:
+                    print("Для этой операции необходимо ровно два числа")
+                elif count < 2:
+                    print("Нужно ввести минимум два числа")
+                else:
+                    break
+            except ValueError:
+                print("Введите целое число")
+        for i in range(count):
+            while True:
+                try:
+                    number = float(input(f"Введите число №{i + 1}: "))
+                    numbers.append(number)
+                    break
+                except ValueError:
+                    print("Нужно ввести число")
         success = False
-        result = calculate(num1, operation, num2)
+        result = calculate(numbers, operation)
         if isinstance(result, str):
             print(result)
         else:
             success = True
             print(result)
         if success:
-            record = f"{num1} {operation} {num2} = {result}"
+            expression = f" {operation} ".join(map(str, numbers))
+            record = f"{expression} = {result}"
             if save_history(record):
                 history.append(record)
     elif choice == "2":
